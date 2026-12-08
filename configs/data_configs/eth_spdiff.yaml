@@ -1,0 +1,4 @@
+train:
+  - './data_eth/converted/eth_train.npy'
+valid:
+  - './data_eth/converted/eth_valid.npy'

@@ -1,0 +1,177 @@
+2026-12-02-05-45-22
+Config:
+('lr', 0.005)
+('nei_padding_mask', True)
+('batch_size', 8)
+('train_data_ratio', 1)
+('diffusion_steps', 50)
+('variance_mode', 'linear')
+('val_mode', 'multistep')
+('diffnet', 'Diffuser_ped_inter_geometric_cond_w_history')
+('yt_encoder_layers', 3)
+('spatial_emsize', 128)
+('spatial_encoder_head', 4)
+('spatial_encoder_layers', 2)
+('dropout', 0.3)
+('esti_goal', 'acce')
+('history_dim', 6)
+('history_emsize', 64)
+('history_lstm', 128)
+('history_lstm_out', 64)
+('ped_encode_dim1', 64)
+('ped_encode_hid1', [64, 64])
+('ped_encode_dim2', 64)
+('ped_encode2_layers', 4)
+('egnn_layers', 3)
+('egnn_hid_dim', 64)
+('obs_seq_len', 8)
+('pred_seq_len', 20)
+('epochs', -1)
+('save_model', True)
+('finetune', True)
+('total_epochs', 160)
+('data_config', 'configs/data_configs/eth_spdiff.yaml')
+('rebuild_dataset', False)
+('data_dict_path', 'dataset_built/ucy_style_eth_spdiff.pkl')
+('model_sd_path', False)
+('finetune_trainmode', 'multistep')
+('time_decay', 0.9)
+('use_col_focus_loss', False)
+('collision_threshold', 0.5)
+('dataset_type', 'timeindex')
+('finetune_flag', 1)
+('valid_steps', 10)
+('data_dir', 'processed_data_sf')
+('topk_ped', 6)
+('sight_angle_ped', 90)
+('dist_threshold_ped', 4)
+('topk_obs', 10)
+('sight_angle_obs', 90)
+('dist_threshold_obs', 4)
+('skip_frames', 8)
+('num_history_feature', 8)
+('num_history_velocity', 1)
+('train_mode', 'multi')
+('eval_batch_size', 256)
+('k_eval', 25)
+('seed', 666)
+('eval_every', 10)
+('eval_at', 80)
+('eval_mode', False)
+('device', 'cuda')
+('note', 'None')
+('config', 'configs/eth_spdiff.yaml')
+('dataset', '')
+('exp_name', 'eth_spdiff')
+
+
+Eval on:
+
+
+
+#Trainable Parameters: 226536
+
+
+('ft_lr', 5e-05)
+Epoch 0 MSE: 0.8682531118392944 MAE: 0.6970189213752747
+Epoch 0 OT: 0.7547740676554686 MMD: 0.18586188482797958
+Epoch 0 collision: 362.0 FDE: 0.9517911672592163
+Epoch 0 dtw: 0.37226468278095126 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 10 MSE: 1.6184239387512207 MAE: 1.0220088958740234
+Epoch 10 OT: 1.5040951767047537 MMD: 0.41418469691592635
+Epoch 10 collision: 1058.0 FDE: 1.0746437311172485
+Epoch 10 dtw: 0.814708529304713 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 20 MSE: 7.279869556427002 MAE: 1.5339972972869873
+Epoch 20 OT: 2.937480128699028 MMD: 0.38100977191193536
+Epoch 20 collision: 570.0 FDE: 2.397667646408081
+Epoch 20 dtw: 1.0484871007315815 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 30 MSE: 25.579952239990234 MAE: 2.8487586975097656
+Epoch 30 OT: 9.246547769064412 MMD: 0.613767173705679
+Epoch 30 collision: 542.0 FDE: 5.459089279174805
+Epoch 30 dtw: 1.9514190676920116 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 40 MSE: 298.98565673828125 MAE: 6.417971134185791
+Epoch 40 OT: 67.92871265993595 MMD: 0.6470971819239132
+Epoch 40 collision: 250.0 FDE: 11.83903694152832
+Epoch 40 dtw: 3.8337327355854214 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 50 MSE: 1493.027587890625 MAE: 10.038555145263672
+Epoch 50 OT: 271.66381145004874 MMD: 0.6444315016834121
+Epoch 50 collision: 252.0 FDE: 19.254751205444336
+Epoch 50 dtw: 5.437842445086688 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 60 MSE: 23834.474609375 MAE: 26.293846130371094
+Epoch 60 OT: 4286.467129458191 MMD: 0.5504741612821817
+Epoch 60 collision: 142.0 FDE: 57.572513580322266
+Epoch 60 dtw: 12.33404769171402 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 70 MSE: 2.55778982036404e+27 MAE: 1911717232640.0
+Epoch 70 OT: 6.392002712191012e+27 MMD: 0.6449466898021373
+Epoch 70 collision: 182.0 FDE: 13643589615616.0
+Epoch 70 dtw: 4381064687535.8047 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 80 MSE: 5.285207527418612e+31 MAE: 664342789881856.0
+Epoch 80 OT: 2.1904158991588655e+33 MMD: 0.6957971379725318
+Epoch 80 collision: 204.0 FDE: 2387102020927488.0
+Epoch 80 dtw: 472986985634912.4 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 90 MSE: 106321158144.0 MAE: 28316.36328125
+Epoch 90 OT: 9107299895.117348 MMD: 0.5098018836455814
+Epoch 90 collision: 174.0 FDE: 141411.71875
+Epoch 90 dtw: 16354.459017740677 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 100 MSE: 3.2487925374827626e+19 MAE: 275193568.0
+Epoch 100 OT: 6.007303745712866e+20 MMD: 0.6285790211775086
+Epoch 100 collision: 172.0 FDE: 1805765632.0
+Epoch 100 dtw: 157950435.7986982 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 110 MSE: 1.8728888868991347e+26 MAE: 993024868352.0
+Epoch 110 OT: 1.1200231732211442e+26 MMD: 0.5720305300007263
+Epoch 110 collision: 208.0 FDE: 2649934790656.0
+Epoch 110 dtw: 595824550594.5759 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 120 MSE: 515861643264000.0 MAE: 1234099.75
+Epoch 120 OT: 1995876921175520.5 MMD: 0.36559400826015254
+Epoch 120 collision: 204.0 FDE: 5329807.0
+Epoch 120 dtw: 366904.6906552788 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 130 MSE: 1.1205502673774182e+17 MAE: 16971280.0
+Epoch 130 OT: 2.824754716663776e+18 MMD: 0.4595543762499636
+Epoch 130 collision: 244.0 FDE: 87132744.0
+Epoch 130 dtw: 4945290.948663544 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 140 MSE: 1.2756045997172326e+18 MAE: 52473416.0
+Epoch 140 OT: 7.593667117459448e+18 MMD: 0.38341588916426356
+Epoch 140 collision: 232.0 FDE: 371340672.0
+Epoch 140 dtw: 15930892.06373249 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 150 MSE: 2.14262569776523e+20 MAE: 663420608.0
+Epoch 150 OT: 2.3245578215032796e+20 MMD: 0.43606760014187207
+Epoch 150 collision: 148.0 FDE: 4688419840.0
+Epoch 150 dtw: 195654141.8012013 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.
+Epoch 160 MSE: 3.078186068090993e+20 MAE: 684220928.0
+Epoch 160 OT: 7.251375940975467e+21 MMD: 0.35203513218033494
+Epoch 160 collision: 222.0 FDE: 5949716480.0
+Epoch 160 dtw: 199144492.34569722 inter ped distance mmd: nan
+ 
+NaN or Inf found in input tensor.

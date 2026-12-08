@@ -53,7 +53,7 @@ save_model: True
 finetune: True
 total_epochs: 200
 data_config:  configs/data_configs/data_finetune_gc.yaml
-rebuild_dataset: False
+rebuild_dataset: True
 data_dict_path: dataset_built/pretrain_gc_1104_trainonreal_mt_fn10_t3v1.pkl
 # dataset_built/pretrain_ucy_0119_trainonreal_mt_fn10.pkl
 model_sd_path: False

@@ -1,0 +1,4 @@
+train:
+  - './data_eth/converted/hotel_train.npy'
+valid:
+  - './data_eth/converted/hotel_valid.npy'

@@ -167,11 +167,22 @@ class SPDiff():
                                 mask_p_pred = val_data.mask_p_pred.long()  # (*c) t, n
                                 labels = val_data.labels[..., :2]
                                 
-                                torch.save(labels, self.logs_dir+f'/{epoch}_labels.pth')
-                                torch.save(p_pred, self.logs_dir+f'/{epoch}_p_pred.pth')
-                                torch.save(mask_p_pred, self.logs_dir+f'/{epoch}_mask_p_pred.pth')
-                                torch.save(dest_force, self.logs_dir+f'/{epoch}_dest_force.pth')
-                                torch.save(ped_force, self.logs_dir+f'/{epoch}_ped_force.pth')
+                                # torch.save(labels, self.logs_dir+f'/{epoch}_labels.pth')
+                                # torch.save(p_pred, self.logs_dir+f'/{epoch}_p_pred.pth')
+                                # torch.save(mask_p_pred, self.logs_dir+f'/{epoch}_mask_p_pred.pth')
+                                # torch.save(dest_force, self.logs_dir+f'/{epoch}_dest_force.pth')
+                                # torch.save(ped_force, self.logs_dir+f'/{epoch}_ped_force.pth')
+
+                                if len(val_list) == 1:
+                                    prefix = f'{epoch}'
+                                else:
+                                    prefix = f'{epoch}_val{i}'
+
+                                torch.save(labels, self.logs_dir + f'/{prefix}_labels.pth')
+                                torch.save(p_pred, self.logs_dir + f'/{prefix}_p_pred.pth')
+                                torch.save(mask_p_pred, self.logs_dir + f'/{prefix}_mask_p_pred.pth')
+                                torch.save(dest_force, self.logs_dir + f'/{prefix}_dest_force.pth')
+                                torch.save(ped_force, self.logs_dir + f'/{prefix}_ped_force.pth')
                                 
                                 # plot_trajectory(p_pred, labels, name=time.strftime('%Y-%m-%d-%H-%M'))
                                 collision = METRIC.collision_count(p_pred, 0.5, reduction='sum')
@@ -199,6 +210,13 @@ class SPDiff():
                             mmd_list.append(mmd)
                             FDE_list.append(FDE)
                             collision_list.append(collision)
+                            message = (
+                                f"Epoch {epoch} val{i}: "
+                                f"MAE={mae:.4f}, OT={ot:.4f}, MMD={mmd:.4f}, "
+                                f"DTW={dtw:.4f}, collision={collision:.0f}"
+                            )
+                            print(message)
+                            self.log.info(message)
                             # ade,fde = evaluation.compute_batch_statistics2(traj_pred,gt,best_of=True)
                             # eval_ade_batch_errors.append(ade)
                             # eval_fde_batch_errors.append(fde)
@@ -209,7 +227,8 @@ class SPDiff():
                         ot = np.mean(ot_list)
                         FDE = np.mean(FDE_list)
                         mmd = np.mean(mmd_list)
-                        collision = np.mean(collision)
+                        # collision = np.mean(collision)
+                        collision = np.mean(collision_list)
                         dtw = np.mean(dtw_list)
                         ipd = np.mean(ipd_list)
                         ipd_mmd = np.mean(ipd_mmd_list)

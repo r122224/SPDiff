@@ -1,0 +1,160 @@
+2026-12-01-00-43-33
+Config:
+('lr', 0.005)
+('nei_padding_mask', True)
+('batch_size', 32)
+('train_data_ratio', 1)
+('diffusion_steps', 50)
+('variance_mode', 'linear')
+('val_mode', 'multistep')
+('diffnet', 'Diffuser_ped_inter_geometric_cond_w_history')
+('yt_encoder_layers', 3)
+('spatial_emsize', 128)
+('spatial_encoder_head', 4)
+('spatial_encoder_layers', 2)
+('dropout', 0.3)
+('esti_goal', 'acce')
+('history_dim', 6)
+('history_emsize', 64)
+('history_lstm', 128)
+('history_lstm_out', 64)
+('ped_encode_dim1', 64)
+('ped_encode_hid1', [64, 64])
+('ped_encode_dim2', 64)
+('ped_encode2_layers', 4)
+('egnn_layers', 3)
+('egnn_hid_dim', 64)
+('obs_seq_len', 8)
+('pred_seq_len', 20)
+('epochs', -1)
+('save_model', True)
+('finetune', True)
+('total_epochs', 160)
+('data_config', 'configs/data_configs/data_finetune_ucy.yaml')
+('rebuild_dataset', True)
+('data_dict_path', 'dataset_built/pretrain_ucy_0403_trainonreal_mt_fn10_t3v1.pkl')
+('model_sd_path', False)
+('finetune_trainmode', 'multistep')
+('time_decay', 0.9)
+('use_col_focus_loss', False)
+('collision_threshold', 0.5)
+('dataset_type', 'timeindex')
+('finetune_flag', 1)
+('valid_steps', 10)
+('data_dir', 'processed_data_sf')
+('topk_ped', 6)
+('sight_angle_ped', 90)
+('dist_threshold_ped', 4)
+('topk_obs', 10)
+('sight_angle_obs', 90)
+('dist_threshold_obs', 4)
+('skip_frames', 25)
+('num_history_feature', 8)
+('num_history_velocity', 1)
+('train_mode', 'multi')
+('eval_batch_size', 256)
+('k_eval', 25)
+('seed', 666)
+('eval_every', 10)
+('eval_at', 80)
+('eval_mode', False)
+('device', 'cuda')
+('note', 'None')
+('config', 'configs/ucy.yaml')
+('dataset', '')
+('exp_name', 'ucy')
+
+
+Eval on:
+
+
+
+#Trainable Parameters: 226536
+
+
+('ft_lr', 5e-05)
+Epoch 0 MSE: 16.282407760620117 MAE: 2.6992406845092773
+Epoch 0 OT: 7.7051382794234256 MMD: 0.16520468706687902
+Epoch 0 collision: 274.0 FDE: 3.1129117012023926
+Epoch 0 dtw: 1.138425736052689 inter ped distance mmd: 0.33958426893808724
+ 
+Epoch 10 MSE: 11.275640487670898 MAE: 2.0349318981170654
+Epoch 10 OT: 4.96078872874233 MMD: 0.07657012066295359
+Epoch 10 collision: 508.0 FDE: 2.1136598587036133
+Epoch 10 dtw: 0.7937908047270552 inter ped distance mmd: 0.24330998324657693
+ 
+Epoch 20 MSE: 10.576562881469727 MAE: 1.9413071870803833
+Epoch 20 OT: 4.50833063881768 MMD: 0.07293498692634098
+Epoch 20 collision: 588.0 FDE: 1.9642938375473022
+Epoch 20 dtw: 0.7564573920218745 inter ped distance mmd: 0.22467195242643356
+ 
+Epoch 30 MSE: 9.810526847839355 MAE: 1.8504807949066162
+Epoch 30 OT: 4.0684021692933445 MMD: 0.07052782181924655
+Epoch 30 collision: 650.0 FDE: 1.8633264303207397
+Epoch 30 dtw: 0.7308664508163929 inter ped distance mmd: 0.23059874519340098
+ 
+Epoch 40 MSE: 9.657588958740234 MAE: 1.8771004676818848
+Epoch 40 OT: 3.932243835297028 MMD: 0.07194622136949579
+Epoch 40 collision: 654.0 FDE: 1.9011708498001099
+Epoch 40 dtw: 0.722509589881819 inter ped distance mmd: 0.2598200550479986
+ 
+Epoch 50 MSE: 9.829050064086914 MAE: 1.92428457736969
+Epoch 50 OT: 4.03136184932031 MMD: 0.07259177186303527
+Epoch 50 collision: 648.0 FDE: 1.926377534866333
+Epoch 50 dtw: 0.7220477212533772 inter ped distance mmd: 0.26177111084635823
+ 
+Epoch 60 MSE: 10.100064277648926 MAE: 1.9674514532089233
+Epoch 60 OT: 4.223658417347008 MMD: 0.07679937597638442
+Epoch 60 collision: 556.0 FDE: 1.9402637481689453
+Epoch 60 dtw: 0.7262530085917945 inter ped distance mmd: 0.2532782584223096
+ 
+Epoch 70 MSE: 10.39472484588623 MAE: 2.0025081634521484
+Epoch 70 OT: 4.432641935214337 MMD: 0.08184792039675946
+Epoch 70 collision: 580.0 FDE: 1.941551685333252
+Epoch 70 dtw: 0.737641680498268 inter ped distance mmd: 0.24236859732016097
+ 
+Epoch 80 MSE: 10.65335750579834 MAE: 2.0332448482513428
+Epoch 80 OT: 4.590557130601898 MMD: 0.08569920737799143
+Epoch 80 collision: 608.0 FDE: 1.9294822216033936
+Epoch 80 dtw: 0.7553566801492299 inter ped distance mmd: 0.24885124136676634
+ 
+Epoch 90 MSE: 10.866427421569824 MAE: 2.05088472366333
+Epoch 90 OT: 4.65718655274736 MMD: 0.08812150981368645
+Epoch 90 collision: 622.0 FDE: 1.9297350645065308
+Epoch 90 dtw: 0.7678381210871946 inter ped distance mmd: 0.24334582218477513
+ 
+Epoch 100 MSE: 11.07761001586914 MAE: 2.0672903060913086
+Epoch 100 OT: 4.716252254899444 MMD: 0.0905442959257613
+Epoch 100 collision: 648.0 FDE: 1.9430464506149292
+Epoch 100 dtw: 0.7831256272636842 inter ped distance mmd: 0.2353684432187512
+ 
+Epoch 110 MSE: 11.504314422607422 MAE: 2.1144344806671143
+Epoch 110 OT: 4.84677450406663 MMD: 0.09607925763113732
+Epoch 110 collision: 612.0 FDE: 1.974867582321167
+Epoch 110 dtw: 0.8041512076960546 inter ped distance mmd: 0.2400221699974471
+ 
+Epoch 120 MSE: 11.779739379882812 MAE: 2.147113800048828
+Epoch 120 OT: 4.8887774239140755 MMD: 0.10018483992163206
+Epoch 120 collision: 626.0 FDE: 2.001511335372925
+Epoch 120 dtw: 0.8187996824489576 inter ped distance mmd: 0.2175418487778562
+ 
+Epoch 130 MSE: 12.26702880859375 MAE: 2.2003753185272217
+Epoch 130 OT: 4.891947482914436 MMD: 0.10702326501851067
+Epoch 130 collision: 686.0 FDE: 2.027611017227173
+Epoch 130 dtw: 0.8405395943636649 inter ped distance mmd: 0.23369687698792918
+ 
+Epoch 140 MSE: 12.687568664550781 MAE: 2.253352642059326
+Epoch 140 OT: 4.961133134865702 MMD: 0.1138167339977037
+Epoch 140 collision: 660.0 FDE: 2.07131290435791
+Epoch 140 dtw: 0.8634880436149156 inter ped distance mmd: 0.25045986154168115
+ 
+Epoch 150 MSE: 13.153481483459473 MAE: 2.3077902793884277
+Epoch 150 OT: 5.0998551316986305 MMD: 0.120429309233566
+Epoch 150 collision: 608.0 FDE: 2.1021828651428223
+Epoch 150 dtw: 0.889284902400224 inter ped distance mmd: 0.23519044718562276
+ 
+Epoch 160 MSE: 3.0787039820481403e+20 MAE: 2193765120.0
+Epoch 160 OT: 1.7137468024189893e+22 MMD: 0.06387024453949709
+Epoch 160 collision: 492.0 FDE: 2565600256.0
+Epoch 160 dtw: 540518876.940982 inter ped distance mmd: 0.2676752507058115
+ 
