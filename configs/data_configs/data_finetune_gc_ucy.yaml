@@ -1,0 +1,11 @@
+train:
+  - './data_origin/UCY_dataset/UCY_Dataset_time0-54_timeunit0.08.npy'
+  - './data_origin/UCY_dataset/UCY_Dataset_time54-108_timeunit0.08.npy'
+  - './data_origin/UCY_dataset/UCY_Dataset_time108-162_timeunit0.08.npy'
+  - './data_origin/GC_dataset/GC_Dataset_ped1-12685_time2104-2164_interp9_xrange5-25_yrange15-35.npy'
+  - './data_origin/GC_dataset/GC_Dataset_ped1-12685_time2164-2224_interp9_xrange5-25_yrange15-35.npy'
+  - './data_origin/GC_dataset/GC_Dataset_ped1-12685_time2224-2284_interp9_xrange5-25_yrange15-35.npy'
+
+valid:
+  - './data_origin/UCY_dataset/UCY_Dataset_time162-216_timeunit0.08.npy'
+  - './data_origin/GC_dataset/GC_Dataset_ped1-12685_time2344-2404_interp9_xrange5-25_yrange15-35.npy'

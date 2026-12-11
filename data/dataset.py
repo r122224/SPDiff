@@ -388,10 +388,13 @@ class TimeIndexedPedDataset2(BaseDataset):
 
         self.dataset = defaultdict(list)
 
+        # Allow large datasets to be built and stored in CPU memory.
+        data_args = copy.copy(args)
+        data_args.device = getattr(args, 'dataset_device', args.device)
         for key in self.raw_data.keys():
             for raw_data in self.raw_data[key]:
                 tmp_data = TimeIndexedPedData()
-                tmp_data.make_dataset(args, raw_data)
+                tmp_data.make_dataset(data_args, raw_data)
                 tmp_data.set_dataset_info(tmp_data, raw_data, list(range(len(tmp_data))))
 
                 self.dataset[key].append(tmp_data)

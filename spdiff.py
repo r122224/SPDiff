@@ -109,6 +109,8 @@ class SPDiff():
                             self.optimizer.zero_grad()
                             # torch.autograd.set_detect_anomaly(True)
                             assert type(train_loader)==DATA.ChanneledTimeIndexedPedData
+                            if getattr(self.config, 'dataset_device', self.config.device) == 'cpu':
+                                train_loader.to(self.config.device)
                             loss = self.model.test_multiple_rollouts_for_training_geo(train_loader)
                             # loss = self.model.test_multiple_rollouts_for_training(train_loader)
 
@@ -120,6 +122,8 @@ class SPDiff():
                             mse_mean = np.mean(loss_epoch[epoch])
                             print(f"Epoch {epoch} NO {i} MSE: {mse_mean} ")
                             del loss
+                            if getattr(self.config, 'dataset_device', self.config.device) == 'cpu':
+                                train_loader.to('cpu')
                             # import gc
                             # gc.collect()
                             # torch.cuda.empty_cache()
@@ -152,6 +156,8 @@ class SPDiff():
                         ipd_list = []
                         ipd_mmd_list = []
                         for i, val_data in enumerate(val_list):
+                            if getattr(self.config, 'dataset_device', self.config.device) == 'cpu':
+                                val_data.to(self.config.device)
                             with torch.no_grad():
                                 traj_pred, dest_force, ped_force = self.model.generate_multistep_geo(val_data, t_start=self.config.skip_frames)
                                 # traj_pred, dest_force, ped_force = self.model.generate_multistep(val_data, t_start=self.config.skip_frames)
@@ -217,6 +223,8 @@ class SPDiff():
                             )
                             print(message)
                             self.log.info(message)
+                            if getattr(self.config, 'dataset_device', self.config.device) == 'cpu':
+                                val_data.to('cpu')
                             # ade,fde = evaluation.compute_batch_statistics2(traj_pred,gt,best_of=True)
                             # eval_ade_batch_errors.append(ade)
                             # eval_fde_batch_errors.append(fde)

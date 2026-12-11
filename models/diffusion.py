@@ -157,6 +157,12 @@ class Diffuser_ped_inter_geometric_cond_w_history(Module):
         temp_[temp_ == 0] = temp_[temp_ == 0] + 0.1  # to avoid zero division
         dest_direction = self_features[..., :2] / temp_ #des,direction
         pred_acc_dest = (desired_speed * dest_direction - self_features[..., 2:4]) / self.tau
+
+
+        # desired_speed：希望速度の大きさ
+        # dest_direction：目的地へ向かう単位方向ベクトル
+        # self_features[..., 2:4]：現在の速度 (vx, vy)
+        # self.tau：希望速度に近づく速さを調整する値
         
         ped_features = context[0]
         neigh_ped_mask = context[1]

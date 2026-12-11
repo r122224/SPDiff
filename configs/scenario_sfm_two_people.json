@@ -1,0 +1,12 @@
+[
+  {
+    "position": [5.0, 5.0],
+    "destination": [14.0, 15.0],
+    "velocity": [0.946, 1.051]
+  },
+  {
+    "position": [14.0, 15.0],
+    "destination": [5.0, 5.0],
+    "velocity": [-0.946, -1.051]
+  }
+]

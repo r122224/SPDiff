@@ -1100,6 +1100,12 @@ class ChanneledTimeIndexedPedData(Dataset):
         super(ChanneledTimeIndexedPedData, self).__init__()
         self.num_frames = 0
 
+    def to(self, device):
+        for name, value in self.__dict__.items():
+            if isinstance(value, torch.Tensor):
+                setattr(self, name, value.to(device))
+        return self
+
     def __len__(self):
         return self.num_frames
 
